@@ -1,9 +1,6 @@
 name: lighthouse-audit
 
 on:
-  schedule:
-    - cron: '17 6 * * *'
-      timezone: Europe/Moscow
   workflow_dispatch:
 
 jobs:
@@ -78,7 +75,7 @@ jobs:
             RUN: ${{ env.RUN_URL }}
             ARTIFACT: lighthouse-${{ github.run_id }}
 
-            Scheduled Lighthouse audit of the deployed calendar app at ${{ env.APP_URL }}.
+            Lighthouse audit of the deployed calendar app at ${{ env.APP_URL }}.
             Read .lighthouse/findings.json: category scores per page and findings (weighted audits with score < 0.5, merged across pages).
             Full reports are in .lighthouse/*.report.json if a finding needs more detail.
 
